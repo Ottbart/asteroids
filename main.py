@@ -11,19 +11,19 @@ def main():
     
     pygame.init()   
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-
+    game_clock = pygame.time.Clock()
+    dt = 0
+    
     while True:
         log_state()
-        for event in pygame.event.get():
-            pass
         screen.fill("black")
     
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-    
-    display.flip()
-
+        pygame.display.flip()
+        dt = game_clock.tick(60) / 1000
+        #print(f"time: {dt}")
 
 if __name__ == "__main__":
     main()
